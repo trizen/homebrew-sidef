@@ -62,7 +62,6 @@ class Sidef < Formula
     sha256 "3b07ac8a9b494c50aa87a40dccab3f879b92eb9527ac0f2ded5d4743d166b649"
   end
 
-
   def install
     perl = Formula["perl"].opt_bin/"perl"
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
