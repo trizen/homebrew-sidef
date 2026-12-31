@@ -49,7 +49,11 @@ jobs:
 
       - run: brew test-bot --only-setup
 
-      - run: brew test-bot --only-tap-syntax
+      - run: brew style Formula/
+
+      - run: brew readall --aliases --os=all --arch=all trizen/sidef
+
+      - run: brew audit --except=installed --tap=trizen/sidef
 
       - run: brew test-bot --only-packages-detect
         id: packages-detect
