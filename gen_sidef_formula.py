@@ -38,13 +38,13 @@ TEMPLATE = r'''class Sidef < Formula
 
 @RESOURCES@
   def install
-    perl = Formula["perl"].opt_bin/"perl"
+    perl = formula_opt_bin("perl")/"perl"
     ENV.prepend_create_path "PERL5LIB", libexec/"lib/perl5"
 
     resources.each do |r|
       r.stage do
         args = ["INSTALL_BASE=#{libexec}"]
-        args << "--prefix=#{Formula["readline"].opt_prefix}" if r.name == "Term::ReadLine::Gnu"
+        args << "--prefix=#{formula_opt_prefix("readline")}" if r.name == "Term::ReadLine::Gnu"
         system perl, "Makefile.PL", *args
         system "make"
         system "make", "install"
@@ -91,7 +91,7 @@ def main():
         )
 
     text = TEMPLATE.replace("@URL@", url).replace("@SHA@", sha)
-    print(text.replace("@RESOURCES@\n", resources), end="")
+    print(text.replace("@RESOURCES@", resources.rstrip("\n") + "\n"), end="")
 
 
 if __name__ == "__main__":
